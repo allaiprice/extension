@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AllAIPrice 实时比价</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="hdr">
+    <div class="brand">
+      <img src="icons/icon128.png" alt="AllAIPrice" width="22" height="22" />
+      <span>AllAIPrice</span>
+      <span class="pill">无买榜 · 独立中立</span>
+    </div>
+    <a class="ext-link" href="https://allaiprice.com/zh" target="_blank" rel="noopener">官网 ↗</a>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="cards">卡网底价</button>
+    <button class="tab" data-tab="relays">API 中转</button>
+    <button class="tab" data-tab="official">跨区官价</button>
+  </nav>
+
+  <div class="controls" id="ctrl-cards">
+    <select id="cat-select" aria-label="AI 套餐分类">
+      <option value="chatgpt-plus">ChatGPT Plus</option>
+      <option value="chatgpt-pro-200">ChatGPT Pro 200 (20x)</option>
+      <option value="claude-pro">Claude Pro</option>
+      <option value="claude-max-5x">Claude Max (5x)</option>
+      <option value="gemini-pro">Google AI Pro (Gemini)</option>
+      <option value="grok-build-pro">Grok Build (ex-Cursor) Pro</option>
+      <option value="grok-super">Grok Super (15x)</option>
+      <option value="midjourney">Midjourney</option>
+    </select>
+    <select id="rail-select" aria-label="支付通道">
+      <option value="all">全部通道</option>
+      <option value="alipay_wechat">支付宝/微信</option>
+      <option value="usdt_crypto">USDT/加密</option>
+      <option value="sbp_mir">俄区 SBP/Mir</option>
+    </select>
+  </div>
+
+  <div id="kpi-row" class="kpis"></div>
+  <main id="list" class="list">正在加载实时行情…</main>
+
+  <footer class="ftr">
+    <span>CC BY 4.0 · MCP: allaiprice.com/api/mcp</span>
+    <a id="more-link" href="https://allaiprice.com/zh/cards/chatgpt-plus" target="_blank" rel="noopener">查看完整详情 →</a>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

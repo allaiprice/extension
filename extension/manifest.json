@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "AllAIPrice — AI 会员与卡网实时比价助手",
+  "short_name": "AllAIPrice",
+  "version": "1.0.0",
+  "description": "独立中立的 AI 订阅、卡网现货、跨区官价与 API 中转站实时比价扩展。零买榜、零返佣、直跳原店。",
+  "permissions": [],
+  "host_permissions": [
+    "https://api.allaiprice.com/*",
+    "https://allaiprice.com/*"
+  ],
+  "action": {
+    "default_title": "AllAIPrice 实时比价",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon128.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "48": "icons/icon128.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://grok.com/*",
+        "https://cursor.com/*",
+        "https://www.cursor.com/*",
+        "https://www.16688.com.cn/*",
+        "https://16688.store/*",
+        "https://wzyp.cn/*",
+        "https://catfk.com/*",
+        "https://www.kmdian.com/*",
+        "https://plati.market/*",
+        "https://ggsel.net/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "price-radar@allaiprice.com",
+      "strict_min_version": "115.0"
+    }
+  }
+}
